@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete {{ pg.name }} - StayFinder{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Confirm Delete</h1>
+    <p>Are you sure you want to permanently delete <strong>{{ pg.name }}</strong> ({{ pg.locality }})?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, Delete PG</button>
+        <a href="{% url 'pg_detail' pg.pk %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

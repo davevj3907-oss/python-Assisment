@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Request a PG Visit - StayFinder{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Request a PG Visit</h1>
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+            <p>
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    <span class="field-error">
+                        {% for error in field.errors %}{{ error }}{% if not forloop.last %} {% endif %}{% endfor %}
+                    </span>
+                {% endif %}
+            </p>
+        {% endfor %}
+        {% if form.non_field_errors %}
+            <div class="field-error">{{ form.non_field_errors }}</div>
+        {% endif %}
+        <button type="submit" class="btn">Submit Visit Request</button>
+    </form>
+</div>
+{% endblock %}

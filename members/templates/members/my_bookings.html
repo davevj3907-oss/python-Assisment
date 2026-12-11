@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}My Bookings - StayFinder{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>My Bookings</h1>
+    {% if bookings %}
+        <table>
+            <thead>
+                <tr>
+                    <th>PG</th>
+                    <th>Locality</th>
+                    <th>Token Amount</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                    <tr>
+                        <td><a href="{% url 'pg_detail' booking.pg.pk %}">{{ booking.pg.name }}</a></td>
+                        <td>{{ booking.pg.locality }}</td>
+                        <td>₹{{ booking.token_amount }}</td>
+                        <td><span class="badge badge-{{ booking.status }}">{{ booking.get_status_display }}</span></td>
+                        <td>{{ booking.created_at|date:"d M Y H:i" }}</td>
+                        <td><a href="{% url 'booking_detail' booking.pk %}" class="btn btn-sm">View</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>You have not made any bookings yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

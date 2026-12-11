@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Search PGs - StayFinder{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Search PGs</h1>
+    <form method="get" class="inline-form">
+        <div class="field-group">
+            <label for="id_q">PG Name / Locality / City</label>
+            <input type="text" id="id_q" name="q" value="{{ q }}" placeholder="e.g. Navrangpura">
+        </div>
+        <div class="field-group">
+            <label for="id_gender">Gender</label>
+            <select id="id_gender" name="gender">
+                <option value="">All</option>
+                <option value="Boys" {% if gender == 'Boys' %}selected{% endif %}>Boys</option>
+                <option value="Girls" {% if gender == 'Girls' %}selected{% endif %}>Girls</option>
+                <option value="Any" {% if gender == 'Any' %}selected{% endif %}>Any</option>
+            </select>
+        </div>
+        <div class="field-group">
+            <label for="id_max_rent">Max Rent (₹)</label>
+            <input type="number" id="id_max_rent" name="max_rent" value="{{ max_rent }}" min="0" placeholder="e.g. 9000">
+        </div>
+        <button type="submit" class="btn">Search</button>
+    </form>
+</div>
+
+<div class="grid">
+    {% for pg in pgs %}
+        <div class="card">
+            <h3><a href="{% url 'pg_detail' pg.pk %}">{{ pg.name }}</a></h3>
+            <p><strong>Locality:</strong> {{ pg.locality }}</p>
+            <p><strong>Rent:</strong> ₹{{ pg.monthly_rent }}</p>
+            <p><strong>Gender:</strong> {{ pg.gender_type }}</p>
+            <p><strong>Available Beds:</strong> {{ pg.available_beds }}</p>
+            <a href="{% url 'pg_detail' pg.pk %}" class="btn btn-sm">View Details</a>
+        </div>
+    {% empty %}
+        <div class="card">
+            <p>No matching PGs with available beds found.</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

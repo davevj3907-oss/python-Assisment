@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Locality - StayFinder{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Add Locality</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn">Save Locality</button>
+        <a href="{% url 'add_pg' %}" class="btn btn-secondary">Back to Add PG</a>
+    </form>
+</div>
+{% endblock %}

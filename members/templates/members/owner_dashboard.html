@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Owner Dashboard - StayFinder{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Owner Dashboard</h1>
+    <p>Manage your PG properties and update available bed counts inline.</p>
+    <p>
+        <a href="{% url 'add_pg' %}" class="btn">+ Add PG</a>
+        <a href="{% url 'add_locality' %}" class="btn btn-secondary">+ Add Locality</a>
+    </p>
+    <div id="msg"></div>
+
+    {% if pgs %}
+        <table>
+            <thead>
+                <tr>
+                    <th>PG Name</th>
+                    <th>Locality</th>
+                    <th>Monthly Rent</th>
+                    <th>Available Beds</th>
+                    <th>Update Beds</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pg in pgs %}
+                    <tr>
+                        <td><a href="{% url 'pg_detail' pg.pk %}">{{ pg.name }}</a></td>
+                        <td>{{ pg.locality }}</td>
+                        <td>₹{{ pg.monthly_rent }}</td>
+                        <td id="beds-cell-{{ pg.pk }}">{{ pg.available_beds }}</td>
+                        <td>
+                            <input type="number" id="beds-input-{{ pg.pk }}" value="{{ pg.available_beds }}" min="0" max="20" style="width: 70px;">
+                            <button type="button" class="btn btn-sm update-beds-btn" data-pg-id="{{ pg.pk }}" data-url="{% url 'update_beds' pg.pk %}">Update</button>
+                        </td>
+                        <td>
+                            <a href="{% url 'edit_pg' pg.pk %}" class="btn btn-secondary btn-sm">Edit</a>
+                            <a href="{% url 'delete_pg' pg.pk %}" class="btn btn-danger btn-sm">Delete</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>You have not added any PGs yet.</p>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'listings/js/beds.js' %}"></script>
+{% endblock %}

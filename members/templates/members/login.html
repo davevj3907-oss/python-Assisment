@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Login - StayFinder{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Login</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        {% if request.GET.next %}
+            <input type="hidden" name="next" value="{{ request.GET.next }}">
+        {% endif %}
+        <button type="submit" class="btn">Login</button>
+    </form>
+    <p>
+        <a href="{% url 'forgot_password' %}">Forgot password?</a> |
+        <a href="{% url 'signup' %}">Create an account</a>
+    </p>
+</div>
+{% endblock %}

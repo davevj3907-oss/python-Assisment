@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ pg.name }} - StayFinder{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>{{ pg.name }}</h1>
+
+    {% if pg.photo %}
+        <img src="{{ pg.photo.url }}" alt="{{ pg.name }}" class="pg-photo" style="max-width: 480px; height: 260px;">
+    {% else %}
+        <p>No photo available.</p>
+    {% endif %}
+
+    <p><strong>Locality:</strong> {{ pg.locality }}</p>
+    <p><strong>Monthly Rent:</strong> ₹{{ pg.monthly_rent }}</p>
+    <p><strong>Gender Type:</strong> {{ pg.gender_type }}</p>
+    <p><strong>Available Beds:</strong> {{ pg.available_beds }}</p>
+    {% if pg.owner %}
+        <p><strong>Owner:</strong> {{ pg.owner.username }}</p>
+    {% endif %}
+
+    <p>
+        <button type="button" id="yearly-rent-btn" class="btn btn-secondary" data-rent="{{ pg.monthly_rent }}">
+            Calculate Yearly Rent
+        </button>
+        <span id="yearly-rent-output" style="margin-left: 0.75rem; font-weight: 700;"></span>
+    </p>
+
+    <form method="post" action="{% url 'book_pg' pg.pk %}" style="display: inline;">
+        {% csrf_token %}
+        <button type="submit" class="btn" {% if pg.available_beds == 0 %}disabled{% endif %}>
+            Reserve Bed (₹1,000 Token)
+        </button>
+    </form>
+
+    {% if perms.listings.change_pg %}
+        <a href="{% url 'edit_pg' pg.pk %}" class="btn btn-secondary">Edit PG</a>
+    {% endif %}
+    {% if perms.listings.delete_pg %}
+        <a href="{% url 'delete_pg' pg.pk %}" class="btn btn-danger">Delete PG</a>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2>Location Map</h2>
+    {% if pg.latitude is not None and pg.longitude is not None %}
+        <iframe
+            class="map-frame"
+            src="https://maps.google.com/maps?q={{ pg.latitude }},{{ pg.longitude }}&z=15&output=embed"
+            loading="lazy"
+            title="PG Location Map">
+        </iframe>
+    {% else %}
+        <p>No location yet</p>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'listings/js/yearly_rent.js' %}"></script>
+{% endblock %}

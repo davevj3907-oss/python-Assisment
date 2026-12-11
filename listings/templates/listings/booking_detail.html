@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Booking #{{ booking.pk }} - StayFinder{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Booking Details #{{ booking.pk }}</h1>
+    <p><strong>PG:</strong> <a href="{% url 'pg_detail' booking.pg.pk %}">{{ booking.pg.name }}</a></p>
+    <p><strong>Locality:</strong> {{ booking.pg.locality }}</p>
+    <p><strong>Tenant:</strong> {{ booking.tenant.username }}</p>
+    <p><strong>Token Amount:</strong> ₹{{ booking.token_amount }}</p>
+    <p><strong>Status:</strong> <span class="badge badge-{{ booking.status }}">{{ booking.get_status_display }}</span></p>
+    <p><strong>Created At:</strong> {{ booking.created_at }}</p>
+
+    {% if booking.status == 'pending' %}
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
+            {% if api_checkout_configured %}
+                <form method="post" action="{% url 'create_checkout' booking.pk %}" style="margin: 0;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn">Pay ₹{{ booking.token_amount }} Token via Razorpay API</button>
+                </form>
+                {% if razorpay_me_link %}
+                    <a href="{{ razorpay_me_link }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                        Pay ₹{{ booking.token_amount }} via Razorpay.me (@32098100)
+                    </a>
+                {% endif %}
+            {% elif razorpay_me_link %}
+                <a href="{{ razorpay_me_link }}" target="_blank" rel="noopener noreferrer" class="btn">
+                    Pay ₹{{ booking.token_amount }} via Razorpay.me (@32098100)
+                </a>
+            {% else %}
+                <form method="post" action="{% url 'create_checkout' booking.pk %}" style="margin: 0;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn">Pay ₹{{ booking.token_amount }} Token</button>
+                </form>
+            {% endif %}
+        </div>
+        {% if razorpay_me_link and not api_checkout_configured %}
+            <p style="margin-top: 0.75rem; color: var(--muted); font-size: 0.9rem;">
+                Opens your Razorpay.me hosted payment page for ₹{{ booking.token_amount }}. (To enable automatic API verification instead, set <code>RAZORPAY_KEY_ID</code> &amp; <code>RAZORPAY_KEY_SECRET</code> in your environment.)
+            </p>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

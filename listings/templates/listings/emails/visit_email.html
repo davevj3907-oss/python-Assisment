@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>StayFinder Visit Confirmation</title>
+</head>
+<body>
+    <h2>Visit Request Received</h2>
+    <p>Hello {{ data.visitor_name }},</p>
+    <p>We have recorded your visit request for <strong>{{ data.visit_date }}</strong> ({{ data.people_count }} person(s)).</p>
+    <p>Contact phone on file: {{ data.phone }}</p>
+
+    <h3>Featured PGs You Might Like</h3>
+    <ul>
+        {% for pg in pgs %}
+            <li>
+                <strong>{{ pg.name }}</strong> ({{ pg.locality }}) — ₹{{ pg.monthly_rent }}/mo, {{ pg.gender_type }}, {{ pg.available_beds }} beds available
+            </li>
+        {% empty %}
+            <li>Check back soon for new listings!</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

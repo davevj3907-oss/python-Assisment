@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}StayFinder - PG & Hostel Finder{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'listings/css/style.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <a class="navbar-brand" href="{% url 'home' %}">StayFinder</a>
+
+        <div class="nav-links">
+            <a href="{% url 'pg_list' %}">PGs</a>
+            <a href="{% url 'pg_search' %}">Search</a>
+            <a href="{% url 'nearby_pgs' %}">Nearby</a>
+            <a href="{% url 'locality_overview' %}">Localities</a>
+            <a href="{% url 'pg_stats' %}">Stats</a>
+            <a href="{% url 'visit_request' %}">Visit Request</a>
+        </div>
+
+        <div class="nav-auth">
+            {% if user.is_authenticated %}
+                {% if user.profile.photo %}
+                    <img src="{{ user.profile.photo.url }}" alt="Profile Photo" class="nav-avatar">
+                {% else %}
+                    <span class="no-photo-badge">No photo</span>
+                {% endif %}
+                <span>Hello, {{ user.username }}</span>
+                <a href="{% url 'dashboard' %}">Dashboard</a>
+                <a href="{% url 'my_bookings' %}">Bookings</a>
+                <a href="{% url 'profile_edit' %}">Profile</a>
+                <a href="{% url 'logout' %}" class="btn btn-secondary btn-sm">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}" class="btn btn-sm">Login</a>
+                <a href="{% url 'signup' %}" class="btn btn-secondary btn-sm">Sign Up</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <main class="container">
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li class="message {{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        StayFinder PG &amp; Hostel Finder
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

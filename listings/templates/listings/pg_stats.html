@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}PG Statistics - StayFinder{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>StayFinder Rent &amp; Inventory Statistics</h1>
+    <ul>
+        <li><strong>Total PGs:</strong> {{ summary.total_pgs }}</li>
+        <li><strong>Average Monthly Rent:</strong> {% if summary.avg_rent %}₹{{ summary.avg_rent|floatformat:2 }}{% else %}N/A{% endif %}</li>
+        <li><strong>Minimum Monthly Rent:</strong> {% if summary.min_rent %}₹{{ summary.min_rent }}{% else %}N/A{% endif %}</li>
+        <li><strong>Maximum Monthly Rent:</strong> {% if summary.max_rent %}₹{{ summary.max_rent }}{% else %}N/A{% endif %}</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h2>PG Count by Locality</h2>
+    {% if localities %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Locality</th>
+                    <th>City</th>
+                    <th>PG Count</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for loc in localities %}
+                    <tr>
+                        <td>{{ loc.name }}</td>
+                        <td>{{ loc.city }}</td>
+                        <td>{{ loc.pg_count }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No localities added yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

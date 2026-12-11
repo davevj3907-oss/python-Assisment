@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}All PGs - StayFinder{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>All PGs &amp; Hostels</h1>
+    <div id="msg"></div>
+    {% if perms.listings.add_pg %}
+        <p>
+            <a href="{% url 'add_pg' %}" class="btn">+ Add PG</a>
+            <a href="{% url 'add_locality' %}" class="btn btn-secondary">+ Add Locality</a>
+        </p>
+    {% endif %}
+
+    {% if pgs %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Locality</th>
+                    <th>Rent</th>
+                    <th>Gender</th>
+                    <th>Available Beds</th>
+                    {% if perms.listings.change_pg %}
+                        <th>Quick Update Beds</th>
+                    {% endif %}
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pg in pgs %}
+                    <tr>
+                        <td><a href="{% url 'pg_detail' pg.pk %}">{{ pg.name }}</a></td>
+                        <td>{{ pg.locality }}</td>
+                        <td>₹{{ pg.monthly_rent }}</td>
+                        <td>{{ pg.gender_type }}</td>
+                        <td id="beds-cell-{{ pg.pk }}">{{ pg.available_beds }}</td>
+                        {% if perms.listings.change_pg %}
+                            <td>
+                                <input type="number" id="beds-input-{{ pg.pk }}" value="{{ pg.available_beds }}" min="0" max="20" style="width: 70px;">
+                                <button type="button" class="btn btn-sm update-beds-btn" data-pg-id="{{ pg.pk }}" data-url="{% url 'update_beds' pg.pk %}">Update</button>
+                            </td>
+                        {% endif %}
+                        <td>
+                            <a href="{% url 'pg_detail' pg.pk %}" class="btn btn-sm">View</a>
+                            {% if perms.listings.change_pg %}
+                                <a href="{% url 'edit_pg' pg.pk %}" class="btn btn-secondary btn-sm">Edit</a>
+                            {% endif %}
+                            {% if perms.listings.delete_pg %}
+                                <a href="{% url 'delete_pg' pg.pk %}" class="btn btn-danger btn-sm">Delete</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No PGs listed yet.</p>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'listings/js/beds.js' %}"></script>
+{% endblock %}

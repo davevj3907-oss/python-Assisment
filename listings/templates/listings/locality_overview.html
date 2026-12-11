@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Localities Overview - StayFinder{% endblock %}
+
+{% block content %}
+<h1>Localities &amp; PGs</h1>
+{% for locality in localities %}
+    <div class="card">
+        <h2>{{ locality.name }}, {{ locality.city }}</h2>
+        {% with pg_list=locality.pg_set.all %}
+            {% if pg_list %}
+                <ul>
+                    {% for pg in pg_list %}
+                        <li>
+                            <a href="{% url 'pg_detail' pg.pk %}">{{ pg.name }}</a>
+                            — ₹{{ pg.monthly_rent }}/mo ({{ pg.gender_type }}, {{ pg.available_beds }} beds left)
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No PGs in this locality yet.</p>
+            {% endif %}
+        {% endwith %}
+    </div>
+{% empty %}
+    <div class="card">
+        <p>No localities found.</p>
+    </div>
+{% endfor %}
+{% endblock %}

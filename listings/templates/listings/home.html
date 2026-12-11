@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}StayFinder - Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Find Verified PGs &amp; Hostels Near Your Campus or Office</h1>
+    <p>Search by locality, budget, or GPS distance and reserve your bed online with a ₹1,000 token.</p>
+    <p>
+        <a href="{% url 'pg_search' %}" class="btn">Search PGs</a>
+        <a href="{% url 'nearby_pgs' %}" class="btn btn-secondary">Find Nearby PGs</a>
+    </p>
+</section>
+
+<h2>Latest PG Listings</h2>
+{% if featured_pgs %}
+    <div class="grid">
+        {% for pg in featured_pgs %}
+            <div class="card">
+                {% if pg.photo %}
+                    <img src="{{ pg.photo.url }}" alt="{{ pg.name }}" class="pg-photo">
+                {% else %}
+                    <div class="pg-photo-placeholder">No photo</div>
+                {% endif %}
+                <h3><a href="{% url 'pg_detail' pg.pk %}">{{ pg.name }}</a></h3>
+                <p><strong>Locality:</strong> {{ pg.locality }}</p>
+                <p><strong>Rent:</strong> ₹{{ pg.monthly_rent }} / month</p>
+                <p><strong>For:</strong> <span class="badge">{{ pg.gender_type }}</span></p>
+                <p><strong>Available Beds:</strong> {{ pg.available_beds }}</p>
+                <a href="{% url 'pg_detail' pg.pk %}" class="btn btn-sm">View Details</a>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="card">
+        <p>No PG listings available yet.</p>
+    </div>
+{% endif %}
+{% endblock %}

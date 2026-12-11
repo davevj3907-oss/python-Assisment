@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Verify OTP - StayFinder{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Verify OTP</h1>
+    <p>Enter the 6-digit OTP sent to your email / phone (maximum 3 attempts).</p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn">Verify OTP</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Payment Cancelled - StayFinder{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Payment Cancelled</h1>
+    <p>Your token payment was cancelled. No bed has been reserved yet.</p>
+    <p>
+        <a href="{% url 'my_bookings' %}" class="btn">My Bookings</a>
+        <a href="{% url 'pg_list' %}" class="btn btn-secondary">Browse PGs</a>
+    </p>
+</div>
+{% endblock %}

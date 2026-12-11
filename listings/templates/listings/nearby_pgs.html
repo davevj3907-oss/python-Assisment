@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Nearby PGs - StayFinder{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Find Nearby PGs (GPS Distance)</h1>
+    <form method="get" class="inline-form">
+        <div class="field-group">
+            <label for="id_lat">Latitude</label>
+            <input type="text" id="id_lat" name="lat" value="{{ lat }}">
+        </div>
+        <div class="field-group">
+            <label for="id_lng">Longitude</label>
+            <input type="text" id="id_lng" name="lng" value="{{ lng }}">
+        </div>
+        <div class="field-group">
+            <label for="id_radius">Radius (km)</label>
+            <input type="text" id="id_radius" name="radius_km" value="{{ radius_km }}">
+        </div>
+        <button type="submit" class="btn">Find Nearby</button>
+    </form>
+
+    {% if error_message %}
+        <p class="field-error" style="margin-top: 0.75rem;">{{ error_message }}</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2>Results within {{ radius_km }} km</h2>
+    {% if results %}
+        <table>
+            <thead>
+                <tr>
+                    <th>PG Name</th>
+                    <th>Locality</th>
+                    <th>Distance (km)</th>
+                    <th>Monthly Rent</th>
+                    <th>Available Beds</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in results %}
+                    <tr>
+                        <td><a href="{% url 'pg_detail' item.pg.pk %}">{{ item.pg.name }}</a></td>
+                        <td>{{ item.pg.locality }}</td>
+                        <td>{{ item.distance_km }} km</td>
+                        <td>₹{{ item.pg.monthly_rent }}</td>
+                        <td>{{ item.pg.available_beds }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No PGs found within the selected radius.</p>
+    {% endif %}
+</div>
+{% endblock %}

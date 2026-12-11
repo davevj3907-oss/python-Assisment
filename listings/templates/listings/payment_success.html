@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Payment Successful - StayFinder{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Booking Payment Status</h1>
+    {% if booking %}
+        <p><strong>PG:</strong> {{ booking.pg.name }}</p>
+        <p><strong>Token Paid:</strong> ₹{{ booking.token_amount }}</p>
+        <p><strong>Booking Status:</strong> <span class="badge badge-{{ booking.status }}">{{ booking.get_status_display }}</span></p>
+        <p><strong>Remaining Available Beds:</strong> {{ booking.pg.available_beds }}</p>
+        <p><a href="{% url 'my_bookings' %}" class="btn">View My Bookings</a></p>
+    {% else %}
+        <p>No booking information found for this session.</p>
+    {% endif %}
+</div>
+{% endblock %}

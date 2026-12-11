@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>StayFinder Digest</title>
+</head>
+<body>
+    <h2>Newest PGs on StayFinder</h2>
+    <ul>
+        {% for pg in pgs %}
+            <li>
+                <strong>{{ pg.name }}</strong> ({{ pg.locality }}) — ₹{{ pg.monthly_rent }}/month, {{ pg.gender_type }}, {{ pg.available_beds }} beds available
+            </li>
+        {% empty %}
+            <li>No PGs available right now.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

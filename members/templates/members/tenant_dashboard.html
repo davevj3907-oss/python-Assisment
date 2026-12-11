@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Tenant Dashboard - StayFinder{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Tenant Dashboard</h1>
+    <p>Welcome back, {{ user.username }}! Browse PGs or manage your bookings.</p>
+    <p>
+        <a href="{% url 'pg_search' %}" class="btn">Search PGs</a>
+        <a href="{% url 'nearby_pgs' %}" class="btn btn-secondary">Nearby PGs</a>
+        <a href="{% url 'my_bookings' %}" class="btn btn-secondary">All Bookings</a>
+    </p>
+</div>
+
+<div class="card">
+    <h2>Recent Bookings</h2>
+    {% if bookings %}
+        <table>
+            <thead>
+                <tr>
+                    <th>PG</th>
+                    <th>Locality</th>
+                    <th>Token</th>
+                    <th>Status</th>
+                    <th>Booked On</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for b in bookings %}
+                    <tr>
+                        <td><a href="{% url 'pg_detail' b.pg.pk %}">{{ b.pg.name }}</a></td>
+                        <td>{{ b.pg.locality }}</td>
+                        <td>₹{{ b.token_amount }}</td>
+                        <td><span class="badge badge-{{ b.status }}">{{ b.get_status_display }}</span></td>
+                        <td>{{ b.created_at|date:"d M Y H:i" }}</td>
+                        <td><a href="{% url 'booking_detail' b.pk %}" class="btn btn-sm">Details</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No bookings yet.</p>
+    {% endif %}
+</div>
+{% endblock %}
